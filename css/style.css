@@ -1,0 +1,325 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Tahoma, Arial;
+}
+
+body {
+  background: #f4f4f4;
+  color: #333;
+}
+
+/* Header */
+
+header {
+  background: #ff6b35;
+
+  color: white;
+
+  padding: 20px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+nav {
+  display: flex; /* على الشاشات الكبيرة Links تظهر دائمًا */
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+
+  margin-left: 20px;
+
+  text-decoration: none;
+
+  font-weight: bold;
+}
+
+/* Hero Section */
+
+.hero {
+  height: 500px;
+
+  background-image: url("../Img/Hero.jpg");
+
+  background-size: cover;
+
+  background-position: center;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+/* الطبقة الشفافة */
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* النص */
+
+.hero-content {
+  position: relative;
+
+  color: white;
+
+  text-align: center;
+
+  max-width: 600px;
+}
+
+.hero-content h2 {
+  font-size: 40px;
+
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  margin-bottom: 20px;
+
+  font-size: 18px;
+}
+
+.hero-content button {
+  background: #ff6b35;
+
+  border: none;
+
+  padding: 12px 25px;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  border-radius: 5px;
+}
+
+/* About Section */
+
+.about {
+  padding: 80px 20px;
+
+  text-align: center;
+
+  max-width: 800px;
+
+  margin: auto;
+}
+
+.about h2 {
+  font-size: 32px;
+
+  margin-bottom: 20px;
+}
+
+.about p {
+  font-size: 18px;
+
+  line-height: 1.8;
+
+  margin-bottom: 20px;
+}
+
+.more-btn {
+  background: #ff6b35;
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 20px;
+
+  cursor: pointer;
+
+  border-radius: 5px;
+}
+
+/* How It Works Section */
+.how-it-works {
+  padding: 80px 20px;
+  background: #fff3e0;
+  text-align: center;
+}
+
+.how-it-works h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.steps-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.step {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  width: 250px;
+}
+
+/* Available Restaurants Section */
+.restaurants {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.restaurants h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.restaurants-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.restaurant-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+  width: 250px;
+  transition: transform 0.3s;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+}
+
+.restaurant-card h3 {
+  margin-bottom: 10px;
+  color: #ff6b35;
+}
+
+.restaurant-card p {
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.restaurant-card button {
+  background: #ff6b35;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.restaurant-card button:hover {
+  background: #e85a2a;
+}
+
+/* Footer */
+
+footer {
+  background: #222;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 20px;
+
+  margin-top: 50px;
+}
+
+/* Responsive Design للشاشات الصغيرة */
+@media screen and (max-width: 768px) {
+  /* Hero Section أصغر ارتفاع */
+  .hero {
+    height: 350px;
+    padding: 20px;
+  }
+
+  .hero-content h2 {
+    font-size: 28px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  /* خطوات How It Works عمودية بدل أفقية */
+  .steps-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* المطاعم عمودية بدل أفقية */
+  .restaurants-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* الكروت أصغر */
+  .step,
+  .restaurant-card {
+    width: 100%;
+  }
+}
+/* الهامبرغر */
+.hamburger {
+  display: none; /* يظهر فقط على الموبايل */
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Responsive Header */
+@media screen and (max-width: 768px) {
+  nav {
+    display: none; /* نخبّي على الموبايل */
+    flex-direction: column;
+    background: #ff6b35;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    padding: 20px;
+    border-radius: 0 0 0 10px;
+    z-index: 1000;
+  }
+  nav a {
+    margin: 10px 0;
+    color: white;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  header {
+    justify-content: space-between;
+    position: relative;
+  }
+}
